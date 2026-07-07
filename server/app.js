@@ -48,12 +48,13 @@ app.use('/api/leads', leadRoutes);
 app.use(errorHandler);
 
 // ============================
-// Start Server
+// Start Server (Disabled for Vercel)
 // ============================
-const PORT = process.env.PORT || 5000;
+// const PORT = process.env.PORT || 5000;
+// app.listen(PORT, () => {
+//   console.log('=================================');
+//   console.log(`🚀 Server is running on Port ${PORT}`);
+//   console.log('=================================');
+// });
 
-app.listen(PORT, () => {
-  console.log('=================================');
-  console.log(`🚀 Server is running on Port ${PORT}`);
-  console.log('=================================');
-});
+module.exports = app;
