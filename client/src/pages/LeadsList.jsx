@@ -90,18 +90,60 @@ function LeadsList() {
     }
   };
 
+  // ===== Stats =====
+  const stats = {
+    total: leads.length,
+    open: leads.filter((l) => l.lead_status === 'Open').length,
+    won: leads.filter((l) => l.lead_status === 'Won').length,
+    high: leads.filter((l) => l.priority === 'High').length,
+  };
+
   return (
     <div>
       <div className="page-header">
-        <h1>Leads</h1>
+        <div>
+          <h1>Leads</h1>
+          <div className="subtitle">Manage and track all your practice leads</div>
+        </div>
         <Link to="/leads/add" className="btn btn-primary">+ Add Lead</Link>
+      </div>
+
+      <div className="stats-grid">
+        <div className="stat-card">
+          <div className="stat-icon blue">📋</div>
+          <div>
+            <div className="stat-value">{stats.total}</div>
+            <div className="stat-label">Total Leads</div>
+          </div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-icon yellow">⏳</div>
+          <div>
+            <div className="stat-value">{stats.open}</div>
+            <div className="stat-label">Open</div>
+          </div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-icon green">🏆</div>
+          <div>
+            <div className="stat-value">{stats.won}</div>
+            <div className="stat-label">Won</div>
+          </div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-icon red">🔥</div>
+          <div>
+            <div className="stat-value">{stats.high}</div>
+            <div className="stat-label">High Priority</div>
+          </div>
+        </div>
       </div>
 
       <LeadFilters filters={filters} onChange={handleFilterChange} onClear={() => handleFilterChange(emptyFilters)} />
 
       <div className="card">
-        <div style={{ marginBottom: 14, maxWidth: 360 }}>
-          <div className="form-group">
+        <div className="table-toolbar">
+          <div className="search-box">
             <input
               type="text"
               placeholder="Search by practice, contact, email or phone..."
@@ -109,6 +151,7 @@ function LeadsList() {
               onChange={handleSearchChange}
             />
           </div>
+          <div className="result-count">{filtered.length} lead{filtered.length !== 1 ? 's' : ''} found</div>
         </div>
 
         {loading ? (
@@ -124,7 +167,7 @@ function LeadsList() {
                   disabled={currentPage === 1}
                   onClick={() => setPage(currentPage - 1)}
                 >
-                  Previous
+                  ← Previous
                 </button>
                 <span>Page {currentPage} of {totalPages}</span>
                 <button
@@ -132,7 +175,7 @@ function LeadsList() {
                   disabled={currentPage === totalPages}
                   onClick={() => setPage(currentPage + 1)}
                 >
-                  Next
+                  Next →
                 </button>
               </div>
             )}
