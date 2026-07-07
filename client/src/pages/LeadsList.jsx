@@ -1,5 +1,5 @@
+import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { getLeads, deleteLead } from '../services/api';
 import LeadTable from '../components/leads/LeadTable';
 import LeadFilters from '../components/leads/LeadFilters';
@@ -20,7 +20,10 @@ function LeadsList() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [deleteTarget, setDeleteTarget] = useState(null); // kis lead ko delete karna hai
-  const [toast, setToast] = useState(null);
+  const location = useLocation();
+  const [toast, setToast] = useState(
+    location.state?.toast ? { message: location.state.toast, type: 'success' } : null
+  );
 
   // Page load hote hi leads fetch karo
   useEffect(() => {
